@@ -7,70 +7,91 @@ interface PaperclipProps {
   variant?: PaperclipVariant;
 }
 
-const BACK_LOOP_PATH =
-  'M11 36 V15 C11 6.5 34 6.5 34 15 V88 C34 99.5 7 99.5 7 88 V25';
-const FRONT_LOOP_PATH =
-  'M7 25 C7 11.5 39 11.5 39 25 V75 C39 83 20 83 20 75 V29';
+// Continuous-curvature 2-layer Gem paperclip in 44x108 space;
+// top edge of photo/polaroid aligns cleanly at y ≈ 22.
+const BACK_LOOP_MAIN =
+  'M27.5 40 V89 A9.5 9.5 0 0 1 8.5 89 V19.5 A13.5 13.5 0 0 1 35.5 19.5 V24.5';
+const BACK_LOOP_TIP = 'M27.5 41 V38';
+
+const FRONT_LOOP_MAIN = 'M35.5 21.5 V69.5 A8.25 8.25 0 0 1 19 69.5 V34';
+const FRONT_LOOP_TIP = 'M19 35 V30.5';
+
+interface WireSegment {
+  d: string;
+  cap: 'butt' | 'round';
+}
+
+const BACK_SEGMENTS: WireSegment[] = [
+  { d: BACK_LOOP_MAIN, cap: 'butt' },
+  { d: BACK_LOOP_TIP, cap: 'round' },
+];
+
+const FRONT_SEGMENTS: WireSegment[] = [
+  { d: FRONT_LOOP_MAIN, cap: 'butt' },
+  { d: FRONT_LOOP_TIP, cap: 'round' },
+];
 
 export function Paperclip({ className, variant = 'full' }: PaperclipProps) {
   const uid = useId().replace(/:/g, '');
   const metalId = `clip-metal-${uid}`;
   const shadowId = `clip-shadow-${uid}`;
 
-  const renderWire = (d: string) => (
-    <>
-      {/* Subtle dark metallic rim for separation over both cream paper and dark cardstock */}
+  const segments: WireSegment[] = [
+    ...(variant === 'full' || variant === 'back' ? BACK_SEGMENTS : []),
+    ...(variant === 'full' || variant === 'front' ? FRONT_SEGMENTS : []),
+  ];
+
+  const renderPaths = (stroke: string, strokeWidth: number) =>
+    segments.map((seg, idx) => (
       <path
-        d={d}
-        stroke="rgba(20, 20, 18, 0.36)"
-        strokeWidth="4.9"
-        strokeLinecap="round"
+        key={idx}
+        d={seg.d}
+        stroke={stroke}
+        strokeWidth={strokeWidth}
+        strokeLinecap={seg.cap}
         strokeLinejoin="round"
       />
-      {/* Main brushed steel wire */}
-      <path
-        d={d}
-        stroke={`url(#${metalId})`}
-        strokeWidth="3.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      {/* Crisp specular highlight along wire */}
-      <path
-        d={d}
-        stroke="rgba(255, 255, 255, 0.58)"
-        strokeWidth="0.95"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        transform="translate(-0.6 -0.5)"
-      />
-    </>
-  );
+    ));
 
   return (
     <svg
       className={className}
-      viewBox="0 0 46 112"
+      viewBox="0 0 44 108"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id={metalId} x1="6" y1="4" x2="40" y2="108" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#F5F5F1" />
-          <stop offset="28%" stopColor="#B8B8B3" />
-          <stop offset="56%" stopColor="#E7E7E2" />
-          <stop offset="82%" stopColor="#7E7E79" />
-          <stop offset="100%" stopColor="#CACAC4" />
+        <linearGradient id={metalId} x1="6" y1="4" x2="38" y2="102" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#F2EFE7" />
+          <stop offset="16%" stopColor="#FFFDF8" />
+          <stop offset="34%" stopColor="#B8B4AB" />
+          <stop offset="52%" stopColor="#E1DFD7" />
+          <stop offset="70%" stopColor="#949188" />
+          <stop offset="86%" stopColor="#CBC8BF" />
+          <stop offset="100%" stopColor="#EFECE4" />
         </linearGradient>
-        <filter id={shadowId} x="-25%" y="-15%" width="160%" height="135%">
-          <feDropShadow dx="1.4" dy="2.4" stdDeviation="2" floodColor="#000000" floodOpacity="0.38" />
+        <filter id={shadowId} filterUnits="userSpaceOnUse" x="-12" y="-12" width="68" height="132">
+          <feDropShadow dx="0.9" dy="1.6" stdDeviation="1.25" floodColor="#100F0D" floodOpacity="0.38" />
         </filter>
       </defs>
 
       <g filter={`url(#${shadowId})`}>
-        {(variant === 'full' || variant === 'back') && renderWire(BACK_LOOP_PATH)}
-        {(variant === 'full' || variant === 'front') && renderWire(FRONT_LOOP_PATH)}
+        {/* Crisp dark edge rim for separation on both white Polaroid, blue sky, and charcoal cover */}
+        <g opacity="0.4">{renderPaths('#181715', 4.2)}</g>
+
+        {/* Main satin champagne-nickel wire */}
+        <g>{renderPaths(`url(#${metalId})`, 3.1)}</g>
+
+        {/* Cylindrical cross-wire sheen */}
+        <g opacity="0.28" transform="translate(-0.28 -0.22)">
+          {renderPaths('#FFFDF8', 1.45)}
+        </g>
+
+        {/* Delicate razor-thin top-left specular highlight */}
+        <g opacity="0.72" transform="translate(-0.55 -0.45)">
+          {renderPaths('#FFFFFF', 0.62)}
+        </g>
       </g>
     </svg>
   );

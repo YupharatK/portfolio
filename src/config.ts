@@ -64,7 +64,7 @@ export const SITE: SiteConfig = {
    * Set to a public image path (e.g. '/portrait.webp' in public/) or remote URL
    * to lock in your portrait for production. Leave empty to allow local upload preview.
    */
-  photo: '',
+  photo: '/portrait.jpg',
 };
 
 export const INFO: InfoConfig = {

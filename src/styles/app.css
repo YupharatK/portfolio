@@ -765,11 +765,11 @@
 
 .form-portrait-clip {
   position: absolute;
-  top: -2.2cqw;
-  left: 1.2cqw;
-  width: 6.4cqw;
+  top: -2.1cqw;
+  left: 2.2cqw;
+  width: 6.2cqw;
   z-index: 4;
-  transform: rotate(-4deg);
+  transform: rotate(-3deg);
   pointer-events: none;
 }
 
@@ -1326,10 +1326,10 @@
 
 .cover-paperclip {
   position: absolute;
-  left: 16.5cqw;
-  top: -5.5cqw;
-  width: 10.2cqw;
-  transform: rotate(-2.5deg);
+  left: 17.5cqw;
+  top: -7.8cqw;
+  width: 8.6cqw;
+  transform: rotate(-5deg);
   pointer-events: none;
   z-index: 5;
 }
