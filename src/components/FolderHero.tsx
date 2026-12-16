@@ -728,23 +728,6 @@ export function FolderHero({ lang, photoSrc }: FolderHeroProps) {
                 <div className="cover-inner-spine-shadow" />
                 <div className="cover-inner-shade" ref={coverInnerShadeRef} />
 
-                <div className="cover-inner-colophon">
-                  <svg
-                    className="colophon-mark"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <circle cx="12" cy="12" r="7.5" stroke="currentColor" strokeWidth="1" />
-                    <line x1="12" y1="1" x2="12" y2="23" stroke="currentColor" strokeWidth="1" />
-                    <line x1="1" y1="12" x2="23" y2="12" stroke="currentColor" strokeWidth="1" />
-                  </svg>
-                  <span className="colophon-title">TOKYO ARCHIVAL EDITION</span>
-                  <span className="colophon-sub">
-                    PROPERTY OF {info.name.toUpperCase()} STUDIO · FILE 001
-                  </span>
-                </div>
-
                 {/* Diagonal die-cut paper pocket + tucked studio calling card */}
                 <div className="inner-pocket-wrap">
                   <div className="inner-calling-card paper-grain">
